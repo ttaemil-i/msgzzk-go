@@ -58,7 +58,9 @@ package main
 
 import (
 	"fmt"
-	"time"
+	"os"
+	"os/signal"
+	"syscall"
 
 	"github.com/ttaemil-i/msgzzk-go/msgzzk"
 )
@@ -89,8 +91,13 @@ func main() {
 		fmt.Println("Connect error:", err)
 		return
 	}
-}
 
+	sig := make(chan os.Signal, 1)
+	signal.Notify(sig, syscall.SIGINT, syscall.SIGTERM)
+	<-sig
+
+	client.Close()
+}
 ```
 
 ## 이벤트 종류(EVENT TYPE)
