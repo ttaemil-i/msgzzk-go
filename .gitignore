@@ -1,0 +1,35 @@
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Go build artifacts
+bin/
+*.exe
+*.out
+*.test
+
+# Build cache / compiled files
+*.o
+*.a
+*.so
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+
+# Go modules
+vendor/
+
+# Coverage / profiling
+*.prof
+*.cover
+*.cov
+coverage.*
+
+# Local test / debug files
+tmp/
+.env
